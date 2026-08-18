@@ -1,6 +1,6 @@
 import allure
 from api_methods import ApiUser, ApiOrder
-from data import Credential
+from data import Credential, Message
 
 
 class TestCreateOrder:
@@ -17,7 +17,7 @@ class TestCreateOrder:
         )
         assert response.status_code == 200
         assert response.json()['success'] is True
-        assert response.json()['name'] == 'Spicy краторный антарианский бургер'
+        assert response.json()['name'] == Message.spicy_burger
 
     @allure.title('Создание заказа без авторизации')
     def test_create_order_without_auth(self):
@@ -28,25 +28,25 @@ class TestCreateOrder:
         )
         assert response.status_code == 200
         assert response.json()['success'] is True
-        assert response.json()['name'] == 'Spicy краторный антарианский бургер'
+        assert response.json()['name'] == Message.spicy_burger
 
     @allure.title('Создание заказа с ингредиентами')
     def test_create_order_with_ingredients(self):
         response = ApiOrder.create_order(["691577430cc94f001a65b862"])
         assert response.status_code == 200
         assert response.json()['success'] is True
-        assert response.json()['name'] == 'Антарианский бургер'
+        assert response.json()['name'] == Message.antar_burger
 
     @allure.title('Создание заказа без ингредиентов')
     def test_create_order_without_ingredients(self):
         response = ApiOrder.create_order([])
         assert response.status_code == 400
         assert response.json()['success'] is False
-        assert response.json()['message'] == 'Ingredient ids must be provided'
+        assert response.json()['message'] == Message.no_ingredients
 
     @allure.title('Создание заказа с неверным хешем ингредиентов')
     def test_create_order_incorrect_ingredients(self):
         response = ApiOrder.create_order(["691577431cc94f001a65b861"])
         assert response.status_code == 400
         assert response.json()['success'] is False
-        assert response.json()['message'] == 'One or more ids provided are incorrect'
+        assert response.json()['message'] == Message.incorrect_ingredients

@@ -1,6 +1,6 @@
 import allure
 from api_methods import ApiUser, ApiOrder
-from data import Credential
+from data import Credential, Message
 
 
 class TestGetOrder:
@@ -23,4 +23,4 @@ class TestGetOrder:
         response = ApiOrder.get_orders('')
         assert response.status_code == 401
         assert response.json()['success'] is False
-        assert response.json()['message'] == 'You should be authorised'
+        assert response.json()['message'] == Message.not_authorize
