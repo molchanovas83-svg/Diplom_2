@@ -1,0 +1,5 @@
+MAIN_SITE = 'https://qa-stellarburgers.education-services.ru/'
+CREATE_USER_API = MAIN_SITE + 'api/auth/register'
+LOGIN_USER_API = MAIN_SITE + 'api/auth/login'
+USER_API = MAIN_SITE + 'api/auth/user'
+ORDER_API = MAIN_SITE + 'api/orders'
